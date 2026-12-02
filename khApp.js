@@ -3715,8 +3715,8 @@ export function initKhApp(uid, isAdmin){
         <table class="pdf-table">
           <thead><tr><th class="pdf-th pdf-th-left">Description</th><th class="pdf-th pdf-th-left">Calculation</th><th class="pdf-th pdf-th-right">Amount</th></tr></thead>
           <tbody>
-            <tr><td class="pdf-td pdf-td-left" style="font-weight:700;">Total earned</td><td class="pdf-td pdf-td-left" style="color:${MUTED};">${hrs(E.hours)} h × ${rateOk ? rateRM(E.rate) : "rate not set"}</td><td class="pdf-td pdf-td-right" style="font-weight:700;">${money(E.gross)}</td></tr>
-            <tr><td class="pdf-td pdf-td-left" style="font-weight:700;">Advance cut</td><td class="pdf-td pdf-td-left" style="color:${MUTED};">Recorded in ${monthName}</td><td class="pdf-td pdf-td-right" style="font-weight:700; color:${AMBER};">− ${money(E.ded)}</td></tr>
+            <tr><td class="pdf-td pdf-td-left" style="font-weight:700;">Total earned</td><td class="pdf-td pdf-td-left" style="color:#3F4553; font-weight:700;">${hrs(E.hours)} h × ${rateOk ? rateRM(E.rate) : "rate not set"}</td><td class="pdf-td pdf-td-right" style="font-weight:700;">${money(E.gross)}</td></tr>
+            <tr><td class="pdf-td pdf-td-left" style="font-weight:700;">Advance cut</td><td class="pdf-td pdf-td-left" style="color:#3F4553; font-weight:700;">Recorded in ${monthName}</td><td class="pdf-td pdf-td-right" style="font-weight:700; color:${AMBER};">− ${money(E.ded)}</td></tr>
           </tbody>
           <tfoot><tr class="pdf-tfoot-row" style="height:56px;"><td class="pdf-td pdf-td-left" style="font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase; padding-left:12px;" colspan="2">Take-home</td><td class="pdf-td pdf-td-right" style="font-family:${SERIF}; font-weight:700; font-size:24px; color:${LGOLD}; padding-right:12px; white-space:nowrap;">${money(E.net)}</td></tr></tfoot>
         </table>

@@ -403,7 +403,33 @@ export function initKhApp(uid, isAdmin){
   const previousMonthNameEl  = document.getElementById("previousMonthName");
   const previousMonthHoursEl = document.getElementById("previousMonthHours");
 
-  entryDate.value = new Date().toISOString().slice(0,10);
+  entryDate.value = localTodayStr();
+  // Keep the form date honest: if the app stays open past midnight, roll to today; always warn when the date isn't today.
+  let autoDate = entryDate.value;
+  const dateHint = document.createElement("div");
+  dateHint.className = "kh-date-hint"; dateHint.hidden = true;
+  entryDate.insertAdjacentElement("afterend", dateHint);
+  function refreshDateHint(){
+    const t = localTodayStr(), v = entryDate.value;
+    if(v && v !== t){
+      dateHint.hidden = false;
+      dateHint.classList.toggle("is-future", v > t);
+      dateHint.textContent = v > t ? `ভবিষ্যতের তারিখ: ${v}` : `আজ নয় — ${v} তারিখে সেভ হবে`;
+    }else dateHint.hidden = true;
+  }
+  function syncTodayDate(){
+    const t = localTodayStr();
+    if(entryDate.value === autoDate && autoDate !== t){
+      entryDate.value = t; autoDate = t;
+      try{ autoFillFromExisting(); }catch(e){}
+    }
+    refreshDateHint();
+  }
+  entryDate.addEventListener("change", refreshDateHint);
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) syncTodayDate(); });
+  window.addEventListener("focus", syncTodayDate);
+  window.addEventListener("pageshow", syncTodayDate);
+  setInterval(syncTodayDate, 1000);
 
   function ensureToastContainer(){
     return document.getElementById("khToastContainer");
@@ -1622,6 +1648,12 @@ export function initKhApp(uid, isAdmin){
       entryHours.focus();
       return;
     }
+    if(status === "duty" && hoursVal > 24){
+      entryHoursError.textContent = "একদিনে ২৪ ঘণ্টার বেশি হতে পারে না। / Hours can't exceed 24.";
+      entryHours.classList.add("kh-input-error");
+      entryHours.focus();
+      return;
+    }
     clearHoursError();
     const record = {
       date: entryDate.value,
@@ -1632,6 +1664,8 @@ export function initKhApp(uid, isAdmin){
       createdAt: serverTimestamp()
     };
 
+    if(record.date > localTodayStr() && !confirm(`${record.date} ভবিষ্যতের তারিখ। তবুও সেভ করবেন?\nThis date is in the future. Save anyway?`)) return;
+    if(status === "duty" && hoursVal > 14 && !confirm(`${record.member}: ${hoursVal} ঘণ্টা — ঠিক আছে?\nThat is a lot of hours. Is ${hoursVal} correct?`)) return;
     const existing = findExistingRecord(record.date, record.member);
 
     saveBtn.disabled = true;
@@ -1648,7 +1682,7 @@ export function initKhApp(uid, isAdmin){
         await addDoc(recordsCol, record);
       }
       entryHours.value = "";
-      showToast(`${record.member}'s attendance for ${record.date === new Date().toISOString().slice(0,10) ? "today" : "this date"} has been saved.`);
+      showToast(`${record.member} · ${record.date} · ${record.status === "duty" ? record.hours + " h" : "Leave"} — saved.`);
 
       // Auto-advance to the next member in the list, so you don't have to
       // reselect each time when entering attendance for many people in a row.
@@ -2183,13 +2217,16 @@ export function initKhApp(uid, isAdmin){
     if(bar) bar.style.width = (members.length ? Math.round((p / members.length) * 100) : 0) + "%";
     const pb = document.getElementById("wtPendingBanner");
     if(pb){
-      pb.hidden = !(members.length && pending > 0);
+      const done = members.length > 0 && pending === 0;
+      pb.hidden = !members.length;
+      pb.classList.toggle("is-done", done);
+      const names = members.filter(m => todayStatusFor(m.name) === "none").map(m => m.name);
       const pt = document.getElementById("wtPendingTitle"), ps = document.getElementById("wtPendingSub");
-      if(pt) pt.textContent = tr("হাজিরা বাকি", "Pending Attendance");
-      if(ps) ps.textContent = tr(`আজ ${toBn(pending)} জন সদস্যের হাজিরা বাকি আছে।`, `${pending} member${pending === 1 ? "'s" : "s'"} attendance ${pending === 1 ? "is" : "are"} missing today.`);
+      if(pt) pt.textContent = done ? tr("আজকের সব হাজিরা সম্পন্ন", "All attendance recorded") : tr(`${toBn(pending)} জনের হাজিরা বাকি`, `${pending} pending today`);
+      if(ps){ ps.textContent = names.join(" · "); ps.hidden = done; }
     }
     const btn = document.getElementById("wtTodayBtn");
-    if(btn) btn.querySelector("span").textContent = members.length ? tr("আজকের হাজিরা লিখুন","Record today's attendance") : tr("সদস্য যোগ করুন","Add a member");
+    if(btn) btn.querySelector("span").textContent = members.length ? (members.length && pending === 0 ? tr("হাজিরা এডিট করুন","Edit attendance") : tr("আজকের হাজিরা লিখুন","Record today's attendance")) : tr("সদস্য যোগ করুন","Add a member");
   }
 
   // ---- Dashboard "My Earning Summary" + "Team Earnings": same numbers as the Earning Summary PDF (hours x rate - advance cut) ----

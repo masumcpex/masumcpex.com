@@ -1810,3 +1810,36 @@ button.wt-te-m:hover .wt-te-av{ box-shadow:0 0 0 3px rgba(79,140,255,.25); }
 .kh-profile-id{ display:flex; justify-content:center; margin:-.4rem 0 1rem; }
 .kh-profile-id:empty{ display:none; }
 .kh-profile-id .wt-idchip-num{ letter-spacing:.06em; }
+
+/* ===== Pending strip inside Today card ===== */
+.kh-main .wt-today .wt-pending{ margin:0 0 12px; min-height:0; padding:10px 12px; border-radius:12px; background:rgba(235,200,120,.14); border:1px solid rgba(235,200,120,.38); color:#EBC878; }
+.kh-main .wt-today .wt-pending-ico{ width:34px; height:34px; border-radius:10px; background:rgba(235,200,120,.16); color:#EBC878; }
+.kh-main .wt-today .wt-pending-ico svg{ width:19px; height:19px; }
+.kh-main .wt-today .wt-pending-tx b{ font-size:.92rem; color:#EBC878; }
+.kh-main .wt-today .wt-pending-tx small{ color:rgba(243,235,221,.72); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.kh-main .wt-today .wt-pending-go{ border-color:#EBC878; }
+.kh-main .wt-today .wt-pending.is-done{ background:rgba(74,222,128,.12); border-color:rgba(74,222,128,.4); cursor:default; }
+.kh-main .wt-today .wt-pending.is-done .wt-pending-ico{ background:rgba(74,222,128,.16); color:#4ADE80; }
+.kh-main .wt-today .wt-pending.is-done .wt-pending-tx b{ color:#4ADE80; }
+.kh-main .wt-today .wt-pending.is-done .wt-pending-go{ display:none; }
+
+/* ===== Save Record: deep navy + gold hairline (matches Today card) ===== */
+.kh-main .btn3d.kh-save-btn:not(.wt-social-btn){
+  background:#10243F; background-color:#10243F; color:#F3EBDD; border:1px solid rgba(217,178,94,.55);
+  min-height:50px; border-radius:12px; font-weight:600; letter-spacing:.02em; text-shadow:none;
+  box-shadow:0 6px 16px rgba(16,36,63,.22), inset 0 1px 0 rgba(255,255,255,.06);
+  transition:background-color .15s ease, border-color .15s ease, transform .1s ease;
+}
+.kh-main .btn3d.kh-save-btn:not(.wt-social-btn):hover{ background:#173458; border-color:#D9B25E; filter:none; transform:none; }
+.kh-main .btn3d.kh-save-btn:not(.wt-social-btn):active{ background:#0C1B30; transform:translateY(1px); box-shadow:0 2px 6px rgba(16,36,63,.25); filter:none; }
+.kh-main .btn3d.kh-save-btn:focus-visible{ outline:2px solid #D9B25E; outline-offset:2px; }
+html[data-theme=dark] .kh-main .btn3d.kh-save-btn:not(.wt-social-btn){ background:#D9B25E; background-color:#D9B25E; color:#10243F; border-color:#E8C777; box-shadow:0 6px 16px rgba(0,0,0,.4); }
+html[data-theme=dark] .kh-main .btn3d.kh-save-btn:not(.wt-social-btn):hover{ background:#E6C174; }
+
+/* ===== Safety: date hint + duplicate Add Member card ===== */
+.kh-date-hint{ margin-top:6px; padding:7px 10px; border-radius:10px; font-size:.82rem; font-weight:600; background:rgba(245,158,11,.14); color:#92580A; border:1px solid rgba(245,158,11,.4); }
+.kh-date-hint.is-future{ background:rgba(220,38,38,.10); color:#B42318; border-color:rgba(220,38,38,.35); }
+.kh-date-hint[hidden]{ display:none; }
+html[data-theme=dark] .kh-date-hint{ color:#F6C453; }
+html[data-theme=dark] .kh-date-hint.is-future{ color:#FCA5A5; }
+#khAddMemberShortcut{ display:none !important; }

@@ -1843,3 +1843,105 @@ html[data-theme=dark] .kh-main .btn3d.kh-save-btn:not(.wt-social-btn):hover{ bac
 html[data-theme=dark] .kh-date-hint{ color:#F6C453; }
 html[data-theme=dark] .kh-date-hint.is-future{ color:#FCA5A5; }
 #khAddMemberShortcut{ display:none !important; }
+
+/* ===== WorkTrack Official theme (merged) ===== */
+/* ==========================================================
+   WorkTrack — "Official" light theme (loaded after worktrack.css)
+   Ivory page · ink text · one deep-green accent · hairline borders
+   Remove the <link> in attendance.html to go back to the old look.
+   Dark mode is left untouched.
+   ========================================================== */
+html:not([data-theme=dark]) body{ background:#FBFAF7; }
+html:not([data-theme=dark]) .kh-main{
+  --paper:#FBFAF7; --paper-2:#F3EFE7; --ink:#1B2433; --ink-2:#1B2433; --muted:#5B6472;
+  --line:rgba(27,36,51,.12); --teal:#0B5D4B; --teal-dark:#0A5343;
+  --wt-bg:#FBFAF7; --wt-border:rgba(27,36,51,.12); --wt-card-line:rgba(27,36,51,.12);
+  background:#FBFAF7; color:#1B2433;
+}
+
+/* ---------- Cards: white, hairline, no colour bars, no shadow ---------- */
+html:not([data-theme=dark]) .kh-main .kh-card,
+html:not([data-theme=dark]) .kh-main .kh-card--sky,
+html:not([data-theme=dark]) .kh-main .kh-card--amber,
+html:not([data-theme=dark]) .kh-main .kh-card--mint{
+  background:#fff; border:1px solid rgba(27,36,51,.12); border-top:1px solid rgba(27,36,51,.12);
+  border-radius:12px; box-shadow:none;
+}
+html:not([data-theme=dark]) .kh-main .kh-card--sky .kh-field input,
+html:not([data-theme=dark]) .kh-main .kh-card--sky .kh-field select,
+html:not([data-theme=dark]) .kh-main .kh-card--mint .kh-add-row input{ border:1px solid rgba(27,36,51,.28); border-radius:8px; }
+html:not([data-theme=dark]) .kh-main .kh-card .kh-field input:focus,
+html:not([data-theme=dark]) .kh-main .kh-card .kh-field select:focus,
+html:not([data-theme=dark]) .kh-main .kh-card--mint .kh-add-row input:focus{ border-color:#0B5D4B; outline:2px solid rgba(11,93,75,.18); outline-offset:0; }
+
+/* ---------- Today card ---------- */
+html:not([data-theme=dark]) .kh-main .wt-today{
+  background:#fff; background-image:none; color:#1B2433; border:1px solid rgba(27,36,51,.12); border-radius:12px; box-shadow:none;
+}
+html:not([data-theme=dark]) .kh-main .wt-today::before,
+html:not([data-theme=dark]) .kh-main .wt-today::after{ display:none; }
+html:not([data-theme=dark]) .kh-main .wt-today-eyebrow{ color:#8A7A55; opacity:1; letter-spacing:.12em; font-weight:600; }
+html:not([data-theme=dark]) .kh-main .wt-today-date{ color:#1B2433; font-weight:600; }
+html:not([data-theme=dark]) .kh-main .wt-today-count{ color:#1B2433; font-family:Lora,Georgia,serif; font-weight:600; }
+html:not([data-theme=dark]) .kh-main .wt-today-stats,
+html:not([data-theme=dark]) .kh-main .wt-today-stats *{ color:#4B5563; }
+html:not([data-theme=dark]) .kh-main .wt-today-bar{ background:rgba(27,36,51,.10); height:4px; }
+html:not([data-theme=dark]) .kh-main .wt-today-bar span{ background:#0B5D4B; background-image:none; }
+html:not([data-theme=dark]) .kh-main .wt-today-earn{ background:#F3EFE7; color:#0B5D4B; border:1px solid rgba(27,36,51,.12); box-shadow:none; }
+html:not([data-theme=dark]) .kh-main .wt-today-btn{ background:#0B5D4B; background-image:none; color:#fff; border:0; border-radius:8px; box-shadow:none; font-weight:600; }
+html:not([data-theme=dark]) .kh-main .wt-today-btn:hover{ background:#0A5343; }
+html:not([data-theme=dark]) .kh-main .wt-today-btn svg{ color:#fff; stroke:currentColor; }
+
+/* Pending strip inside the Today card */
+html:not([data-theme=dark]) .kh-main .wt-today .wt-pending{ background:#FEF6E7; border:1px solid #F1D9A8; color:#92580A; border-radius:8px; }
+html:not([data-theme=dark]) .kh-main .wt-today .wt-pending-ico{ background:transparent; color:#B45309; }
+html:not([data-theme=dark]) .kh-main .wt-today .wt-pending-tx b{ color:#92580A; }
+html:not([data-theme=dark]) .kh-main .wt-today .wt-pending-tx small{ color:#6B5A3A; }
+html:not([data-theme=dark]) .kh-main .wt-today .wt-pending-go{ border-color:#B45309; }
+html:not([data-theme=dark]) .kh-main .wt-today .wt-pending.is-done{ background:#EAF4F0; border-color:#BFDDD3; }
+html:not([data-theme=dark]) .kh-main .wt-today .wt-pending.is-done .wt-pending-ico{ color:#0B5D4B; }
+html:not([data-theme=dark]) .kh-main .wt-today .wt-pending.is-done .wt-pending-tx b{ color:#0B5D4B; }
+
+/* ---------- Earning summary: ledger style ---------- */
+html:not([data-theme=dark]) .kh-main .wt-earn{ background:#fff; background-image:none; color:#1B2433; border:1px solid rgba(27,36,51,.12); border-radius:12px; box-shadow:none; }
+html:not([data-theme=dark]) .kh-main .wt-earn::before,
+html:not([data-theme=dark]) .kh-main .wt-earn::after{ display:none; }
+html:not([data-theme=dark]) .kh-main .wt-earn-ico{ background:#EAF4F0; color:#0B5D4B; border:0; }
+html:not([data-theme=dark]) .kh-main .wt-earn-lb,
+html:not([data-theme=dark]) .kh-main .wt-earn-sub,
+html:not([data-theme=dark]) .kh-main .wt-earn-stats3 small{ color:#6B7280; }
+html:not([data-theme=dark]) .kh-main .wt-earn-amt{ color:#1B2433; font-family:Lora,Georgia,serif; font-weight:600; }
+html:not([data-theme=dark]) .kh-main .wt-earn-eye{ background:#F3EFE7; color:#4B5563; border:1px solid rgba(27,36,51,.12); }
+html:not([data-theme=dark]) .kh-main .wt-earn-stats3 > div{ background:#FBFAF7; border:1px solid rgba(27,36,51,.10); border-radius:8px; }
+html:not([data-theme=dark]) .kh-main .wt-earn-stats3 b{ color:#1B2433; }
+html:not([data-theme=dark]) .kh-main .wt-earn-stats3 b.neg{ color:#B42318; }
+html:not([data-theme=dark]) .kh-main .wt-earn-stats3 b.pos{ color:#0B5D4B; }
+html:not([data-theme=dark]) .kh-main .wt-earn-btn,
+html:not([data-theme=dark]) .kh-main .wt-earn-btn--main{ background:#fff; background-image:none; color:#0B5D4B; border:1px solid #0B5D4B; border-radius:8px; box-shadow:none; }
+html:not([data-theme=dark]) .kh-main .wt-earn-btn small{ color:#4B5563; opacity:.8; }
+html:not([data-theme=dark]) .kh-main .wt-earn-btn svg{ color:#0B5D4B; stroke:currentColor; }
+html:not([data-theme=dark]) .kh-main .wt-earn-btn:hover{ background:#EAF4F0; }
+
+/* ---------- Section headings, quick actions, stat cards ---------- */
+html:not([data-theme=dark]) .kh-main .wt-sec-h{ border-left:0; padding-left:0; color:#6B7280; font-size:.78rem; letter-spacing:.1em; font-weight:600; text-transform:uppercase; }
+html:not([data-theme=dark]) .kh-main .wt-sec-h::before{ display:none; }
+html:not([data-theme=dark]) .kh-main .wt-qa-item{ background:#fff; border:1px solid rgba(27,36,51,.12); border-radius:10px; box-shadow:none; color:#1B2433; }
+html:not([data-theme=dark]) .kh-main .wt-qa-ico{ background:transparent; color:#0B5D4B; }
+html:not([data-theme=dark]) .kh-main .kh-qs-card{ background:#fff; border:1px solid rgba(27,36,51,.12); border-radius:10px; box-shadow:none; }
+html:not([data-theme=dark]) .kh-main .kh-qs-icon{ background:#EAF4F0 !important; color:#0B5D4B !important; }
+html:not([data-theme=dark]) .kh-main .kh-qs-value{ font-family:Lora,Georgia,serif; font-weight:600; color:#1B2433; }
+
+/* ---------- Buttons: one green ---------- */
+html:not([data-theme=dark]) .kh-main .btn-sky:not(.wt-social-btn),
+html:not([data-theme=dark]) .kh-main .btn3d.kh-save-btn:not(.wt-social-btn){
+  background:#0B5D4B; background-image:none; color:#fff; border:0; border-radius:8px; min-height:48px; font-weight:600; letter-spacing:.01em; box-shadow:none; text-shadow:none; filter:none; transform:none;
+}
+html:not([data-theme=dark]) .kh-main .btn-sky:not(.wt-social-btn):hover,
+html:not([data-theme=dark]) .kh-main .btn3d.kh-save-btn:not(.wt-social-btn):hover{ background:#0A5343; }
+html:not([data-theme=dark]) .kh-main .btn3d.kh-save-btn:not(.wt-social-btn):active{ background:#08463A; transform:translateY(1px); box-shadow:none; }
+html:not([data-theme=dark]) .kh-main .btn3d.kh-save-btn:focus-visible{ outline:2px solid #0B5D4B; outline-offset:2px; }
+
+/* ---------- Bottom navigation ---------- */
+html:not([data-theme=dark]) .wt-bottom-nav{ background:#fff; border-top:1px solid rgba(27,36,51,.12); box-shadow:none; }
+html:not([data-theme=dark]) .wt-bottom-nav .wt-bn-item{ color:#6B7280; border-radius:10px; }
+html:not([data-theme=dark]) .wt-bottom-nav .wt-bn-item.is-active{ color:#0B5D4B; background:#EAF4F0; }

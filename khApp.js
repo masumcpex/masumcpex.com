@@ -1744,11 +1744,50 @@ export function initKhApp(uid, isAdmin){
     else summaryMonthSelect.value = cur;
   }
 
+  function renderMonthChart(ym, monthRecords){
+    const tbl = document.getElementById("summaryTable");
+    if(!tbl || !tbl.parentElement) return;
+    let box = document.getElementById("khMonthChart");
+    if(!box){ box = document.createElement("div"); box.id = "khMonthChart"; box.className = "kh-mchart"; tbl.parentElement.insertBefore(box, tbl); }
+    if(!monthRecords.length){ box.hidden = true; return; }
+    box.hidden = false;
+    const [y, m] = ym.split("-").map(Number);
+    const dim = new Date(y, m, 0).getDate();
+    const per = new Array(dim + 1).fill(0);
+    let total = 0;
+    monthRecords.forEach(r => {
+      if(r.status !== "duty") return;
+      const d = Number(String(r.date).slice(8, 10)), h = Number(r.hours) || 0;
+      if(d >= 1 && d <= dim){ per[d] += h; total += h; }
+    });
+    const pd = new Date(y, m - 2, 1);
+    const pym = `${pd.getFullYear()}-${String(pd.getMonth() + 1).padStart(2, "0")}`;
+    let prev = 0;
+    records.forEach(r => { if(r.status === "duty" && r.date && r.date.startsWith(pym)) prev += Number(r.hours) || 0; });
+    const max = Math.max.apply(null, per.concat([1])), off = weeklyOffDay();
+    let bars = "";
+    for(let d = 1; d <= dim; d++){
+      const ds = `${ym}-${String(d).padStart(2, "0")}`, h = per[d], cls = [];
+      if(new Date(y, m - 1, d).getDay() === off) cls.push("is-off");
+      if(holidayName(ds)) cls.push("is-holiday");
+      bars += `<i class="${cls.join(" ")}" style="height:${h ? Math.max(6, Math.round(h / max * 100)) : 0}%" title="${d}: ${fmtHours(h)} h"></i>`;
+    }
+    let cmp = `<span class="kh-mchart-cmp">No data for last month</span>`;
+    if(prev > 0){
+      const pct = Math.round((total - prev) / prev * 100);
+      cmp = `<span class="kh-mchart-cmp ${pct > 0 ? "is-up" : pct < 0 ? "is-down" : ""}">${pct > 0 ? "▲" : pct < 0 ? "▼" : "•"} ${Math.abs(pct)}% vs last month (${fmtHours(prev)} h)</span>`;
+    }
+    box.innerHTML = `<div class="kh-mchart-head"><div><small>Total hours</small><b>${fmtHours(total)}</b></div>${cmp}</div>
+      <div class="kh-mchart-bars">${bars}</div>
+      <div class="kh-mchart-foot"><span>1</span><span>${dim}</span></div>`;
+  }
+
   function renderSummary(){
     const tbody = document.querySelector("#summaryTable tbody");
     const noSummaryNote = document.getElementById("noSummaryNote");
     const selectedYm = (summaryMonthSelect && summaryMonthSelect.value) || currentYearMonth();
     const monthRecords = records.filter(r => r.date.startsWith(selectedYm));
+    try{ renderMonthChart(selectedYm, monthRecords); }catch(e){ console.error(e); }
 
     if(!monthRecords.length){
       tbody.innerHTML = "";
@@ -5119,7 +5158,20 @@ export function initKhApp(uid, isAdmin){
       <div id="khCalBody"></div>`;
     sumCard.insertAdjacentElement("afterend", calCard);
     makeCollapsible(calCard, calCard.querySelector(".kh-card-title"), "calendar", true, () => renderCalendar());
+    calCard.addEventListener("change", e => {
+      const s = e.target.closest("[data-cal-off]");
+      if(s){ lsSet("wtWeeklyOff", Number(s.value)); renderCalendar(); renderSummary(); }
+    });
     calCard.addEventListener("click", e => {
+      const ht = e.target.closest("[data-hol-toggle]");
+      if(ht){
+        const ds = ht.dataset.holToggle, c = customHolidays();
+        if(holidayName(ds)){ if(FIXED_HOLIDAYS[ds.slice(5)]) c[ds] = "__off__"; else delete c[ds]; }
+        else c[ds] = "Holiday";
+        lsSet("wtHolidays", c);
+        renderCalendar(); renderSummary();
+        return;
+      }
       const nav = e.target.closest("[data-cal]");
       if(nav){
         const act = nav.dataset.cal;
@@ -5137,6 +5189,17 @@ export function initKhApp(uid, isAdmin){
       if(cell){ calSelected = cell.dataset.date; renderCalendar(); }
     });
     return calCard;
+  }
+  // ---- Weekly off day + public holidays (stored on this device only; no database change) ----
+  const FIXED_HOLIDAYS = { "01-01":"New Year's Day", "05-01":"Labour Day", "08-31":"National Day", "09-16":"Malaysia Day", "12-25":"Christmas Day" };
+  function lsGet(k, def){ try{ const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); }catch(e){ return def; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function weeklyOffDay(){ const v = lsGet("wtWeeklyOff", 5); return typeof v === "number" ? v : 5; }   // JS getDay(): 0=Sun … 5=Fri, -1=none
+  function customHolidays(){ const c = lsGet("wtHolidays", {}); return c && typeof c === "object" ? c : {}; }
+  function holidayName(ds){
+    const c = customHolidays();
+    if(c[ds] === "__off__") return "";
+    return c[ds] || FIXED_HOLIDAYS[String(ds).slice(5)] || "";
   }
   function renderCalendar(){
     const card = ensureCalendarCard();
@@ -5158,13 +5221,15 @@ export function initKhApp(uid, isAdmin){
       const cls = ["kh-cal-cell"];
       if(ds === today) cls.push("is-today");
       if(ds === calSelected) cls.push("is-selected");
+      if(new Date(y, m - 1, d).getDay() === weeklyOffDay()) cls.push("is-off");
+      if(holidayName(ds)) cls.push("is-holiday");
       if(list){
         const s = regDaySummary(list);
         cls.push("has-data");
         cells += `<button type="button" class="${cls.join(" ")}" data-date="${ds}" aria-label="${regDateLabel(ds)}: ${s.present} present, ${s.leave} leave"${ds === calSelected ? ' aria-pressed="true"' : ""}>
           <span class="n">${d}</span>${s.present ? `<span class="p">✓${s.present}</span>` : ""}${s.leave ? `<span class="l">L${s.leave}</span>` : ""}</button>`;
       }else{
-        cells += `<div class="${cls.join(" ")}"><span class="n" style="color:#98A2B3;">${d}</span></div>`;
+        cells += `<button type="button" class="${cls.join(" ")}" data-date="${ds}" aria-label="${regDateLabel(ds)}"><span class="n" style="color:#98A2B3;">${d}</span></button>`;
       }
     }
     const dows = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<div class="kh-cal-dow">${x}</div>`).join("");
@@ -5185,6 +5250,11 @@ export function initKhApp(uid, isAdmin){
         detail = `<h4>${regDateLabel(calSelected)}</h4><p class="sub">No attendance recorded for this date.</p>`;
       }
     }
+    let holBar = "";
+    if(calSelected && calSelected.startsWith(calYm)){
+      const hn = holidayName(calSelected);
+      holBar = `<div class="kh-hol-bar">${hn ? `<span>Public holiday · ${escapeHtml(hn)}</span>` : `<span></span>`}<button type="button" class="kh-hol-btn" data-hol-toggle="${calSelected}">${hn ? "Remove holiday" : "Mark as holiday"}</button></div>`;
+    }
     body.innerHTML = `
       <div class="kh-cal-nav">
         <button type="button" class="kh-cal-btn" data-cal="prev" aria-label="Previous month">${ICON_CHEV_LEFT}</button>
@@ -5192,8 +5262,11 @@ export function initKhApp(uid, isAdmin){
         <button type="button" class="kh-cal-btn" data-cal="next" aria-label="Next month">${ICON_CHEVRON_RIGHT}</button>
       </div>
       <div class="kh-cal-grid">${dows}${cells}</div>
-      <div class="kh-cal-legend"><span class="p">✓ Present</span><span class="l">L Leave</span></div>
-      <div class="kh-cal-detail" aria-live="polite">${detail}</div>`;
+      <div class="kh-cal-legend"><span class="p">✓ Present</span><span class="l">L Leave</span><span class="o">Weekly off</span><span class="h">Public holiday</span></div>
+      <label class="kh-cal-off">Weekly off day
+        <select data-cal-off>${[[-1,"None"],[5,"Friday"],[6,"Saturday"],[0,"Sunday"]].map(o => `<option value="${o[0]}"${o[0] === weeklyOffDay() ? " selected" : ""}>${o[1]}</option>`).join("")}</select>
+      </label>
+      <div class="kh-cal-detail" aria-live="polite">${detail}${holBar}</div>`;
   }
 
   // ---- Member profile: attendance history (same records as the register) ----

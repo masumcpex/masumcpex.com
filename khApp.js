@@ -2244,6 +2244,13 @@ export function initKhApp(uid, isAdmin){
   function renderTodayCard(){
     const el = document.getElementById("wtTodayStats");
     if(!el) return;
+    if(!membersLoaded || !recordsLoaded){      // slow network: show a placeholder, never a false "0 present / all pending"
+      el.innerHTML = '<span class="kh-skel"></span><span class="kh-skel"></span><span class="kh-skel"></span>';
+      const cnt0 = document.getElementById("wtTodayCount"); if(cnt0) cnt0.innerHTML = '<span class="kh-skel kh-skel--num"></span>';
+      const bar0 = document.getElementById("wtTodayBar"); if(bar0) bar0.style.width = "0%";
+      const pb0 = document.getElementById("wtPendingBanner"); if(pb0) pb0.hidden = true;
+      return;
+    }
     let p = 0, l = 0;
     members.forEach(m => { const st = todayStatusFor(m.name); if(st === "duty") p++; else if(st === "leave") l++; });
     const pending = Math.max(0, members.length - p - l);
@@ -5293,10 +5300,12 @@ export function initKhApp(uid, isAdmin){
 
   function updateLoadingState(){
     if(membersLoaded && recordsLoaded){
+      const mainEl0 = document.getElementById("khMain"); if(mainEl0) mainEl0.classList.remove("kh-data-loading");
       registerLoading.style.display = "none";
     }
   }
 
+  { const mainEl1 = document.getElementById("khMain"); if(mainEl1 && !(membersLoaded && recordsLoaded)) mainEl1.classList.add("kh-data-loading"); }
   renderMembers();
   refreshSummarySection();
   renderRegister();

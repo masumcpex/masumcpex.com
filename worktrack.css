@@ -1977,3 +1977,26 @@ html[data-theme=dark] .kh-hol-btn{ color:#4FD1B5; border-color:#4FD1B5; }
 html[data-theme=dark] .kh-mchart{ border-color:rgba(255,255,255,.12); }
 html[data-theme=dark] .kh-mchart-bars{ border-bottom-color:rgba(255,255,255,.18); }
 html[data-theme=dark] .kh-mchart-bars i{ background:#4FD1B5; }
+
+/* ===== Slow network: no login flash, no false zeros ===== */
+.kh-boot-splash{ display:none; }
+html.kh-boot .kh-auth-gate{ display:none !important; }
+html.kh-boot .kh-boot-splash{ display:flex; position:fixed; inset:0; z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:#FBFAF7; color:#1B2433; text-align:center; padding:24px; }
+html.kh-boot[data-theme=dark] .kh-boot-splash{ background:#0E1726; color:#E6EAF2; }
+.kh-boot-spin{ width:34px; height:34px; border-radius:50%; border:3px solid rgba(27,36,51,.15); border-top-color:#0B5D4B; animation:khSpin .9s linear infinite; }
+.kh-boot-msg{ margin:0; font-size:1rem; font-weight:600; }
+.kh-boot-msg span{ font-weight:400; color:#6B7280; font-size:.85rem; }
+.kh-boot-slow{ margin:0; font-size:.9rem; color:#4B5563; line-height:1.7; }
+.kh-boot-slow button{ margin-top:8px; font:inherit; padding:9px 16px; border-radius:8px; border:1px solid #0B5D4B; background:transparent; color:#0B5D4B; cursor:pointer; }
+@keyframes khSpin{ to{ transform:rotate(360deg); } }
+@keyframes khShimmer{ 0%{ background-position:-300px 0; } 100%{ background-position:300px 0; } }
+.kh-skel{ display:inline-block; height:1em; min-width:3.4em; margin-right:6px; border-radius:6px; vertical-align:middle;
+  background:linear-gradient(90deg,rgba(27,36,51,.07) 0,rgba(27,36,51,.16) 50%,rgba(27,36,51,.07) 100%); background-size:600px 100%; animation:khShimmer 1.3s linear infinite; }
+.kh-skel--num{ min-width:4.2em; height:1.3em; }
+.kh-main.kh-data-loading .kh-qs-value,
+.kh-main.kh-data-loading .wt-earn-amt,
+.kh-main.kh-data-loading .wt-earn-stats3 b{
+  color:transparent !important; border-radius:6px; user-select:none;
+  background:linear-gradient(90deg,rgba(27,36,51,.07) 0,rgba(27,36,51,.16) 50%,rgba(27,36,51,.07) 100%); background-size:600px 100%; animation:khShimmer 1.3s linear infinite;
+}
+@media (prefers-reduced-motion: reduce){ .kh-skel, .kh-boot-spin, .kh-main.kh-data-loading .kh-qs-value, .kh-main.kh-data-loading .wt-earn-amt, .kh-main.kh-data-loading .wt-earn-stats3 b{ animation:none; } }

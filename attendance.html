@@ -10,14 +10,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="worktrack.css?v=20261221">
+<link rel="stylesheet" href="worktrack.css?v=20261222">
 <script>try{var _t=localStorage.getItem("wt-theme"),_d=_t==="dark"||(_t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=_d?"dark":"light"}catch(e){}</script>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
 <link rel="modulepreload" href="firebase.js">
-<link rel="modulepreload" href="khApp.js?v=20261221">
-<link rel="modulepreload" href="kh-auth.js">
+<link rel="modulepreload" href="khApp.js?v=20261222">
+<link rel="modulepreload" href="kh-auth.js?v=20261222">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="manifest" href="/worktrack.webmanifest">
 <meta name="theme-color" content="#0F1B2D">
@@ -177,8 +177,15 @@ html[data-theme=dark] .wt-bottom-nav .wt-bn-item.is-active{ color:#D9B877; backg
 html .wt-bottom-nav .wt-bn-item:active{ background:rgba(176,141,87,.12); }
 .wt-bottom-nav .wt-bn-item:focus-visible{ outline-color:#B08D57; }
 </style>
+<script>try{if(localStorage.getItem("khSignedIn")==="1")document.documentElement.classList.add("kh-boot");}catch(e){}</script>
 </head>
 <body>
+<div id="khBoot" class="kh-boot-splash" role="status" aria-live="polite">
+  <div class="kh-boot-spin" aria-hidden="true"></div>
+  <p class="kh-boot-msg">লোড হচ্ছে… <span>Loading</span></p>
+  <p class="kh-boot-slow" id="khBootSlow" hidden>ইন্টারনেট ধীর আছে, একটু অপেক্ষা করুন।<br><button type="button" onclick="location.reload()">আবার চেষ্টা করুন</button></p>
+</div>
+<script>setTimeout(function(){var s=document.getElementById("khBootSlow");if(s&&document.documentElement.classList.contains("kh-boot"))s.hidden=false;},12000);</script>
 <div id="wtSplash" role="status" aria-live="polite" aria-label="Loading WorkTrack">
   <div class="sp-badge"><img src="masum2.png" alt="" decoding="async" onerror="this.parentNode.textContent='M'"></div>
   <div class="sp-name">Masum <span>Cpex</span></div>
@@ -1561,8 +1568,8 @@ html[data-theme="dark"] .kh-reg-name,html[data-theme="dark"] .kh-reg-day-title,h
 })();
 </script>
 <script type="module" src="firebase.js"></script>
-<script type="module" src="khApp.js?v=20261221"></script>
-<script type="module" src="kh-auth.js"></script>
+<script type="module" src="khApp.js?v=20261222"></script>
+<script type="module" src="kh-auth.js?v=20261222"></script>
 
 <script>
 /* Display size (zoom) + loading splash */

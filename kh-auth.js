@@ -244,6 +244,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   onAuthStateChanged(auth, (user) => {
+    try{ if(user) localStorage.setItem("khSignedIn","1"); else localStorage.removeItem("khSignedIn"); }catch(e){}
+    document.documentElement.classList.remove("kh-boot");
     if(user){
       gate.style.display = "none";
       mainEl.style.display = "block";

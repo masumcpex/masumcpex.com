@@ -5,7 +5,7 @@
   - The shared view-only attendance page (/attendanceview/) is never intercepted or cached.
   - Pages are network-first, but if the network is slow (> 3 s) a saved copy is shown instead of waiting.
 */
-const SW_VERSION   = "v2.6.3";
+const SW_VERSION   = "v2.6.4";
 const STATIC_CACHE = `masumcpex-static-${SW_VERSION}`;
 const PAGES_CACHE  = `masumcpex-pages-${SW_VERSION}`;
 const OFFLINE_URL  = "offline.html";
@@ -71,7 +71,7 @@ function isNeverCacheHost(url) {
 }
 
 const NETWORK_FIRST_FILES = [
-  "data.js", "script.js", "style.css", "contact.js", "invest.js", "attendance.js",
+  "data.js", "script.js", "style.css", "contact.js", "attendance.js",
   "khApp.js", "kh-auth.js", "firebase.js", "worktrack.css", "worktrack.webmanifest"
 ];
 

@@ -392,6 +392,47 @@
 <script src="data.js"></script>
 <script src="journal-audio.js"></script>
 <script src="script.js"></script>
+<script>
+/* ক্যান্টিন ও শপ ম্যানেজমেন্ট প্রজেক্ট কার্ড */
+(function () {
+  var grid = document.getElementById('projectGrid');
+  if (!grid) return;
+  var URL_ = 'https://masumcpex.github.io/dokankhata/index.html#/dashboard';
+
+  function addCard() {
+    if (!grid.firstElementChild || grid.querySelector('[data-dokankhata]')) return;
+    /* আগের কার্ডের ডিজাইন কপি করা হচ্ছে */
+    var card = grid.firstElementChild.cloneNode(true);
+    card.setAttribute('data-dokankhata', '');
+    card.removeAttribute('id');
+    card.removeAttribute('onclick');
+
+    var title = card.querySelector('h2, h3, h4');
+    var desc = card.querySelector('p');
+    if (title) title.textContent = 'ক্যান্টিন ও শপ ম্যানেজমেন্ট';
+    if (desc) desc.textContent = 'ক্যান্টিন ও দোকানের হিসাব এক জায়গায় রাখার ড্যাশবোর্ড।';
+
+    var link = card.matches('a') ? card : card.querySelector('a, button');
+    if (link) {
+      var a = link;
+      if (link.tagName !== 'A') {
+        a = document.createElement('a');
+        a.className = link.className;
+        a.textContent = link.textContent;
+        link.replaceWith(a);
+      }
+      a.removeAttribute('onclick');
+      a.href = URL_;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    grid.appendChild(card);
+  }
+
+  new MutationObserver(addCard).observe(grid, { childList: true });
+  addCard();
+})();
+</script>
 <script src="contact.js"></script>
 <script src="/pwa.js" defer></script>
 </body>

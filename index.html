@@ -435,5 +435,24 @@
 </script>
 <script src="contact.js"></script>
 <script src="/pwa.js" defer></script>
+<script>
+/* প্রজেক্ট বক্সের যেকোনো জায়গায় ক্লিক করলে তার বাটন কাজ করবে */
+(function () {
+  var grid = document.getElementById('projectGrid');
+  if (!grid) return;
+  var style = document.createElement('style');
+  style.textContent = '#projectGrid > * { cursor: pointer; }';
+  document.head.appendChild(style);
+
+  grid.addEventListener('click', function (e) {
+    if (e.target.closest('a, button, input, select, textarea')) return;
+    var card = e.target;
+    while (card && card.parentElement !== grid) card = card.parentElement;
+    if (!card) return;
+    var btn = card.querySelector('a[href], button');
+    if (btn) btn.click();
+  });
+})();
+</script>
 </body>
 </html>
